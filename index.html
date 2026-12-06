@@ -1,0 +1,2949 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>HANEEN – The Magic of Love</title>
+  <!-- Google Fonts for Magical Fantasy & Romantic Calligraphy -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Great+Vibes&display=swap" rel="stylesheet">
+  
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & CORE VARIABLES
+       ========================================================================== */
+    :root {
+      --bg-void: #040610;
+      --bg-midnight: #070b1e;
+      --bg-royal: #1a0933;
+      --bg-plum: #290d4a;
+      --gold-bright: #ffe680;
+      --gold-primary: #f5c249;
+      --gold-antique: #b8860b;
+      --rose-glow: #ff5c8a;
+      --rose-deep: #9e1946;
+      --celestial-cyan: #72efdd;
+      --parchment-light: #f6ebd4;
+      --parchment-dark: #dfd0b0;
+      --ink-dark: #2c1810;
+      --glass-bg: rgba(13, 16, 38, 0.65);
+      --glass-border: rgba(245, 194, 73, 0.35);
+      
+      --font-display: 'Cinzel Decorative', serif;
+      --font-serif-title: 'Cinzel', serif;
+      --font-body: 'Cormorant Garamond', Georgia, serif;
+      --font-script: 'Great Vibes', cursive;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      background-color: var(--bg-void);
+      color: #f3ead8;
+      font-family: var(--font-body);
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+      selection-background-color: rgba(245, 194, 73, 0.35);
+    }
+
+    ::selection {
+      background: rgba(245, 194, 73, 0.35);
+      color: #fff;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #040610;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #4b237a, #d4a024, #4b237a);
+      border-radius: 999px;
+    }
+
+    /* ==========================================================================
+       2. TYPOGRAPHY & GLOW UTILITIES
+       ========================================================================== */
+    .font-display { font-family: var(--font-display); }
+    .font-title { font-family: var(--font-serif-title); }
+    .font-script { font-family: var(--font-script); }
+    .font-body { font-family: var(--font-body); }
+
+    .gold-shimmer-text {
+      background: linear-gradient(
+        110deg,
+        #b8860b 0%,
+        #f5c249 25%,
+        #fff7cc 48%,
+        #f5c249 70%,
+        #b8860b 100%
+      );
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: goldSweep 5s linear infinite;
+      filter: drop-shadow(0 0 18px rgba(245, 194, 73, 0.45));
+    }
+
+    @keyframes goldSweep {
+      0% { background-position: 200% center; }
+      100% { background-position: -200% center; }
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 780px;
+      margin: 0 auto 3.5rem auto;
+      padding: 0 1.25rem;
+      position: relative;
+      z-index: 10;
+    }
+
+    .section-eyebrow {
+      font-family: var(--font-serif-title);
+      font-size: 0.85rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--gold-primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+      opacity: 0.9;
+    }
+
+    .section-eyebrow::before,
+    .section-eyebrow::after {
+      content: "✦";
+      color: var(--gold-bright);
+      font-size: 0.8rem;
+      animation: pulseStar 2.5s infinite ease-in-out;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+
+    .section-subtitle {
+      font-size: clamp(1.15rem, 2.2vw, 1.45rem);
+      color: rgba(243, 234, 216, 0.82);
+      font-style: italic;
+      line-height: 1.6;
+    }
+
+    /* ==========================================================================
+       3. GLOBAL MAGIC CANVAS & WAND CURSOR
+       ========================================================================== */
+    #magic-cursor-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 9998;
+    }
+
+    .wand-orb {
+      position: fixed;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #ffffff 10%, #ffe680 45%, rgba(245, 194, 73, 0) 75%);
+      box-shadow: 0 0 15px 4px rgba(255, 230, 128, 0.85), 0 0 30px 10px rgba(255, 92, 138, 0.35);
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      z-index: 9999;
+      transition: width 0.15s, height 0.15s;
+      display: none;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .wand-orb { display: block; }
+    }
+
+    /* ==========================================================================
+       4. OPENING CINEMATIC GATE (ANCIENT BOOK PRELOADER)
+       ========================================================================== */
+    #opening-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 9000;
+      background: radial-gradient(ellipse at center, #1b0b38 0%, #070a1c 55%, #020308 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      overflow: hidden;
+      transition: opacity 1.4s cubic-bezier(0.22, 1, 0.36, 1), transform 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #opening-gate.portal-opened {
+      opacity: 0;
+      transform: scale(1.18);
+      pointer-events: none;
+    }
+
+    #opening-particles {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    /* Radiant Light Beam rising from the Ancient Book */
+    .book-light-beam {
+      position: absolute;
+      bottom: 48%;
+      left: 50%;
+      transform: translateX(-50%) scaleY(0);
+      transform-origin: bottom center;
+      width: min(460px, 90vw);
+      height: 75vh;
+      background: radial-gradient(ellipse at bottom, rgba(255, 230, 128, 0.55) 0%, rgba(245, 194, 73, 0.18) 42%, transparent 75%);
+      clip-path: polygon(35% 100%, 65% 100%, 100% 0%, 0% 0%);
+      filter: blur(12px);
+      pointer-events: none;
+      transition: transform 1.8s cubic-bezier(0.16, 1, 0.3, 1), opacity 1.5s ease;
+      opacity: 0;
+    }
+
+    #opening-gate.book-awake .book-light-beam {
+      transform: translateX(-50%) scaleY(1);
+      opacity: 1;
+    }
+
+    /* 3D Opening Spellbook Visual */
+    .gate-book-stage {
+      position: relative;
+      width: 220px;
+      height: 155px;
+      perspective: 1100px;
+      margin-bottom: 1.75rem;
+      cursor: pointer;
+      z-index: 5;
+      animation: floatGentle 4s ease-in-out infinite;
+    }
+
+    .gate-book {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transform: rotateX(28deg);
+    }
+
+    .gate-book-back {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #2d1238, #14071c);
+      border: 2px solid #d4a024;
+      border-radius: 8px 14px 14px 8px;
+      box-shadow: 0 22px 45px rgba(0, 0, 0, 0.85), 0 0 35px rgba(245, 194, 73, 0.35);
+    }
+
+    .gate-book-pages {
+      position: absolute;
+      top: 6px;
+      bottom: 6px;
+      left: 10px;
+      right: 8px;
+      background: linear-gradient(90deg, #d8c39e 0%, #fff7e6 48%, #e3cfa8 50%, #fff7e6 52%, #d8c39e 100%);
+      border-radius: 4px 10px 10px 4px;
+      box-shadow: inset 0 0 25px rgba(255, 215, 0, 0.8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .gate-book-glow-core {
+      width: 70%;
+      height: 70%;
+      background: radial-gradient(circle, rgba(255, 245, 190, 0.95), rgba(245, 194, 73, 0));
+      border-radius: 50%;
+      animation: pulseGlow 2.4s infinite alternate;
+    }
+
+    .gate-book-cover {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #3b144a 0%, #1d0929 60%, #11041a 100%);
+      border: 2px solid #f5c249;
+      border-radius: 8px 14px 14px 8px;
+      transform-origin: left center;
+      transform: rotateY(0deg);
+      transition: transform 1.8s cubic-bezier(0.25, 1, 0.35, 1);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 0 20px rgba(245, 194, 73, 0.25);
+      backface-visibility: visible;
+    }
+
+    #opening-gate.book-awake .gate-book-cover {
+      transform: rotateY(-155deg);
+    }
+
+    .gate-cover-emblem {
+      width: 68px;
+      height: 68px;
+      border: 1.5px solid #f5c249;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffe680;
+      font-family: var(--font-display);
+      font-size: 1.65rem;
+      box-shadow: 0 0 18px rgba(245, 194, 73, 0.5);
+    }
+
+    /* Opening Title & CTA */
+    .gate-content {
+      text-align: center;
+      z-index: 10;
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 1.3s ease 0.4s, transform 1.3s ease 0.4s;
+    }
+
+    #opening-gate.book-awake .gate-content {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .gate-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 9vw, 6.2rem);
+      font-weight: 900;
+      letter-spacing: 0.16em;
+      line-height: 1.05;
+      margin-bottom: 0.5rem;
+      text-indent: 0.16em;
+    }
+
+    .gate-subtitle {
+      font-family: var(--font-serif-title);
+      font-size: clamp(1rem, 2.6vw, 1.45rem);
+      letter-spacing: 0.22em;
+      color: #f6e3ba;
+      margin-bottom: 2.2rem;
+      text-shadow: 0 0 18px rgba(245, 194, 73, 0.45);
+    }
+
+    .btn-magic-portal {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 1rem 2.5rem;
+      font-family: var(--font-serif-title);
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #160921;
+      background: linear-gradient(135deg, #ffe680 0%, #f5c249 50%, #d49b27 100%);
+      border: 1px solid #fff5cc;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 0 25px rgba(245, 194, 73, 0.65), 0 10px 30px rgba(0, 0, 0, 0.6);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+      overflow: hidden;
+    }
+
+    .btn-magic-portal::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.75), transparent);
+      transform: skewX(-25deg);
+      animation: buttonSheen 3.2s infinite;
+    }
+
+    .btn-magic-portal:hover {
+      transform: translateY(-3px) scale(1.04);
+      box-shadow: 0 0 40px rgba(255, 230, 128, 0.9), 0 0 70px rgba(255, 92, 138, 0.45);
+    }
+
+    .btn-magic-portal:active {
+      transform: scale(0.97);
+    }
+
+    /* Portal Flash Transition Overlay */
+    #portal-flash {
+      position: fixed;
+      inset: 0;
+      z-index: 9500;
+      background: radial-gradient(circle, #fffbe6 0%, #ffd54f 35%, rgba(255, 193, 7, 0) 75%);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.85s ease;
+    }
+
+    #portal-flash.active {
+      opacity: 1;
+    }
+
+    /* ==========================================================================
+       5. FLOATING HUD CONTROLS (AUDIO + MAGIC COMPASS NAVIGATION)
+       ========================================================================== */
+    .audio-toggle-btn {
+      position: fixed;
+      top: 1.25rem;
+      right: 1.25rem;
+      z-index: 8000;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.65rem 1.1rem;
+      border-radius: 999px;
+      background: rgba(12, 14, 34, 0.78);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(245, 194, 73, 0.45);
+      color: #ffe680;
+      font-family: var(--font-serif-title);
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5), 0 0 15px rgba(245, 194, 73, 0.2);
+      transition: all 0.3s ease;
+    }
+
+    .audio-toggle-btn:hover {
+      border-color: #ffe680;
+      box-shadow: 0 0 22px rgba(245, 194, 73, 0.5);
+      transform: translateY(-2px);
+    }
+
+    .sound-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 12px;
+    }
+
+    .sound-bars span {
+      width: 2.5px;
+      height: 4px;
+      background: #ffe680;
+      border-radius: 2px;
+      transition: height 0.2s;
+    }
+
+    .audio-toggle-btn.playing .sound-bars span:nth-child(1) { animation: soundWave 0.7s infinite ease-in-out; }
+    .audio-toggle-btn.playing .sound-bars span:nth-child(2) { animation: soundWave 0.5s infinite ease-in-out 0.15s; }
+    .audio-toggle-btn.playing .sound-bars span:nth-child(3) { animation: soundWave 0.8s infinite ease-in-out 0.3s; }
+    .audio-toggle-btn.playing .sound-bars span:nth-child(4) { animation: soundWave 0.6s infinite ease-in-out 0.1s; }
+
+    @keyframes soundWave {
+      0%, 100% { height: 3px; }
+      50% { height: 12px; }
+    }
+
+    /* Bottom Floating Magical Realm Navigator */
+    .realm-nav {
+      position: fixed;
+      bottom: 1.15rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 8000;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.45rem 0.75rem;
+      background: rgba(10, 12, 30, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(245, 194, 73, 0.38);
+      border-radius: 999px;
+      box-shadow: 0 10px 35px rgba(0, 0, 0, 0.75), 0 0 20px rgba(245, 194, 73, 0.15);
+      max-width: 95vw;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .realm-nav::-webkit-scrollbar { display: none; }
+
+    .realm-nav-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+      color: rgba(243, 234, 216, 0.75);
+      text-decoration: none;
+      font-family: var(--font-serif-title);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      white-space: nowrap;
+      transition: all 0.3s ease;
+      border: 1px solid transparent;
+    }
+
+    .realm-nav-item:hover,
+    .realm-nav-item.active {
+      color: #ffe680;
+      background: rgba(245, 194, 73, 0.15);
+      border-color: rgba(245, 194, 73, 0.45);
+      box-shadow: 0 0 14px rgba(245, 194, 73, 0.25);
+    }
+
+    @media (max-width: 768px) {
+      .realm-nav-label { display: none; }
+      .realm-nav-item { padding: 0.55rem 0.7rem; font-size: 0.95rem; }
+    }
+
+    /* Random Floating Romantic Whisper Toast */
+    #whisper-toast {
+      position: fixed;
+      top: 4.6rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(-18px);
+      z-index: 7900;
+      padding: 0.7rem 1.45rem;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(28, 12, 52, 0.9), rgba(12, 15, 38, 0.92));
+      border: 1px solid rgba(255, 190, 110, 0.45);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6), 0 0 20px rgba(255, 92, 138, 0.25);
+      color: #ffefc2;
+      font-family: var(--font-body);
+      font-style: italic;
+      font-size: 1.05rem;
+      text-align: center;
+      max-width: 90vw;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    #whisper-toast.visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ==========================================================================
+       6. HERO: THE MAGICAL CASTLE AT NIGHT (PARALLAX SCENE)
+       ========================================================================== */
+    #castle-realm {
+      position: relative;
+      min-height: 108vh;
+      width: 100%;
+      background: radial-gradient(ellipse at 50% 22%, #24124d 0%, #0d1233 48%, #040610 100%);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding-top: clamp(5rem, 11vh, 7.5rem);
+    }
+
+    #castle-sky-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Glowing Full Moon */
+    .magical-moon {
+      position: absolute;
+      top: 10%;
+      right: 14%;
+      width: clamp(110px, 15vw, 195px);
+      height: clamp(110px, 15vw, 195px);
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #fffef2 0%, #ffe999 45%, #e5b84b 85%, #b3821c 100%);
+      box-shadow:
+        0 0 45px 12px rgba(255, 238, 170, 0.55),
+        0 0 110px 35px rgba(245, 194, 73, 0.28),
+        0 0 180px 70px rgba(138, 79, 255, 0.22);
+      z-index: 2;
+      will-change: transform;
+    }
+
+    .magical-moon::after {
+      content: "";
+      position: absolute;
+      inset: 12%;
+      border-radius: 50%;
+      background: radial-gradient(circle at 65% 60%, rgba(180, 140, 60, 0.16) 0%, transparent 45%),
+                  radial-gradient(circle at 30% 70%, rgba(160, 120, 50, 0.14) 0%, transparent 35%);
+    }
+
+    /* Drifting Mystical Clouds */
+    .cloud-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 3;
+      overflow: hidden;
+    }
+
+    .mist-cloud {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(135, 108, 199, 0.18) 0%, rgba(45, 32, 89, 0.06) 55%, transparent 75%);
+      filter: blur(22px);
+      animation: driftCloud linear infinite;
+    }
+
+    @keyframes driftCloud {
+      0% { transform: translateX(-25vw); }
+      100% { transform: translateX(125vw); }
+    }
+
+    /* Hero Title Overlay */
+    .castle-hero-header {
+      position: relative;
+      z-index: 7;
+      text-align: center;
+      padding: 0 1.25rem;
+      max-width: 860px;
+      pointer-events: none;
+    }
+
+    .castle-hero-header h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.6rem, 7.5vw, 5.4rem);
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      text-indent: 0.14em;
+      line-height: 1.05;
+      margin-bottom: 0.65rem;
+    }
+
+    .castle-hero-header p {
+      font-size: clamp(1.15rem, 2.5vw, 1.55rem);
+      color: #f4e6c8;
+      font-style: italic;
+      text-shadow: 0 2px 16px rgba(0, 0, 0, 0.85);
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    /* Hogwarts-Inspired Enchanted Castle Silhouette + Illuminated Windows SVG */
+    .castle-parallax-wrap {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      min-width: 960px;
+      max-width: 1680px;
+      z-index: 5;
+      pointer-events: none;
+      will-change: transform;
+    }
+
+    .castle-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 -12px 35px rgba(245, 194, 73, 0.16));
+    }
+
+    .castle-window-glow {
+      animation: windowFlicker 3.8s infinite alternate ease-in-out;
+    }
+    .castle-window-glow:nth-child(odd) {
+      animation-delay: 1.4s;
+    }
+
+    @keyframes windowFlicker {
+      0%, 100% { opacity: 0.95; }
+      50% { opacity: 0.55; }
+    }
+
+    /* Floating Enchanted Candles Layer */
+    .floating-candles-container {
+      position: absolute;
+      inset: 0;
+      z-index: 6;
+      pointer-events: none;
+    }
+
+    .magic-candle {
+      position: absolute;
+      width: 8px;
+      height: 28px;
+      background: linear-gradient(180deg, #fffdf5 0%, #ead7b7 75%, #bfa67a 100%);
+      border-radius: 2px 2px 3px 3px;
+      box-shadow: 0 0 12px rgba(255, 225, 130, 0.5);
+      animation: candleHover ease-in-out infinite alternate;
+    }
+
+    .magic-candle::before {
+      content: "";
+      position: absolute;
+      top: -11px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 7px;
+      height: 11px;
+      background: radial-gradient(ellipse at bottom, #ffffff 15%, #ffd54f 55%, #ff6f00 95%);
+      border-radius: 50% 50% 35% 35%;
+      box-shadow: 0 0 14px 4px rgba(255, 213, 79, 0.85), 0 0 28px 8px rgba(255, 143, 0, 0.45);
+      animation: flameDance 0.9s infinite alternate ease-in-out;
+    }
+
+    @keyframes candleHover {
+      0% { transform: translateY(0px) rotate(-1.5deg); }
+      100% { transform: translateY(-18px) rotate(1.5deg); }
+    }
+
+    @keyframes flameDance {
+      0% { transform: translateX(-50%) scale(0.92, 1.05) rotate(-3deg); }
+      100% { transform: translateX(-50%) scale(1.06, 0.95) rotate(3deg); }
+    }
+
+    /* Flying Golden Butterflies */
+    .golden-butterfly {
+      position: absolute;
+      width: 26px;
+      height: 22px;
+      z-index: 8;
+      pointer-events: none;
+      filter: drop-shadow(0 0 8px rgba(255, 230, 128, 0.9));
+      animation: butterflyFlight 16s ease-in-out infinite;
+    }
+
+    .butterfly-wing-left, .butterfly-wing-right {
+      transform-origin: center;
+      animation: flapWings 0.28s infinite alternate ease-in-out;
+    }
+
+    @keyframes flapWings {
+      0% { transform: scaleX(1); }
+      100% { transform: scaleX(0.28); }
+    }
+
+    @keyframes butterflyFlight {
+      0% { transform: translate(0, 0) rotate(8deg); }
+      25% { transform: translate(65px, -45px) rotate(-10deg); }
+      50% { transform: translate(120px, -15px) rotate(12deg); }
+      75% { transform: translate(55px, -70px) rotate(-6deg); }
+      100% { transform: translate(0, 0) rotate(8deg); }
+    }
+
+    .castle-bottom-mist {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 110px;
+      background: linear-gradient(180deg, transparent 0%, #050713 92%);
+      z-index: 9;
+      pointer-events: none;
+    }
+
+    /* ==========================================================================
+       7. SHARED REALM SECTION STYLING & DIVIDERS
+       ========================================================================== */
+    .magic-section {
+      position: relative;
+      padding: 6.5rem 1.25rem;
+      overflow: hidden;
+    }
+
+    .realm-divider {
+      width: 100%;
+      max-width: 540px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      opacity: 0.65;
+    }
+
+    .realm-divider span {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #f5c249, transparent);
+    }
+
+    /* ==========================================================================
+       8. SECTION ONE: THE STORY OF HANEEN (INTERACTIVE 3D ANCIENT SPELLBOOK)
+       ========================================================================== */
+    #story-section {
+      background: radial-gradient(circle at 50% 35%, #1c0d38 0%, #070a1c 70%, #040610 100%);
+    }
+
+    .spellbook-arena {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .ancient-tome {
+      position: relative;
+      width: 100%;
+      max-width: 820px;
+      min-height: 460px;
+      background: linear-gradient(135deg, #321342 0%, #1a0826 50%, #2a1038 100%);
+      border: 3px solid #c99626;
+      border-radius: 18px;
+      padding: 14px;
+      box-shadow:
+        0 28px 70px rgba(0, 0, 0, 0.85),
+        0 0 45px rgba(245, 194, 73, 0.22),
+        inset 0 0 25px rgba(0, 0, 0, 0.8);
+      perspective: 1800px;
+    }
+
+    /* Gold Corner Filigree Accents */
+    .ancient-tome::before,
+    .ancient-tome::after {
+      content: "❖";
+      position: absolute;
+      color: #f5c249;
+      font-size: 1.35rem;
+      text-shadow: 0 0 10px rgba(245, 194, 73, 0.8);
+      z-index: 5;
+    }
+    .ancient-tome::before { top: 8px; left: 12px; }
+    .ancient-tome::after { bottom: 8px; right: 12px; }
+
+    .tome-spread {
+      position: relative;
+      width: 100%;
+      min-height: 432px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--parchment-light);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: inset 0 0 45px rgba(139, 94, 43, 0.45);
+      transition: transform 0.5s ease;
+    }
+
+    /* Center Book Spine Shadow */
+    .tome-spread::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 44px;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, transparent, rgba(58, 34, 15, 0.28) 48%, rgba(35, 18, 6, 0.45) 50%, rgba(58, 34, 15, 0.28) 52%, transparent);
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    .tome-page {
+      padding: 2.25rem 2.1rem;
+      color: var(--ink-dark);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background-image: radial-gradient(rgba(166, 124, 68, 0.14) 1px, transparent 0);
+      background-size: 20px 20px;
+      transition: opacity 0.35s ease, transform 0.45s ease;
+    }
+
+    .tome-page.flipping-out {
+      opacity: 0.15;
+      transform: rotateY(-12deg) scale(0.98);
+    }
+
+    .tome-chapter-tag {
+      font-family: var(--font-serif-title);
+      font-size: 0.78rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: #8c5819;
+      border-bottom: 1px solid rgba(140, 88, 25, 0.3);
+      padding-bottom: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .tome-heading {
+      font-family: var(--font-display);
+      font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+      color: #3d1828;
+      margin-bottom: 1rem;
+      line-height: 1.25;
+    }
+
+    .tome-text {
+      font-size: 1.18rem;
+      line-height: 1.72;
+      color: #2c1810;
+    }
+
+    .tome-text::first-letter {
+      font-family: var(--font-display);
+      font-size: 2.8rem;
+      float: left;
+      line-height: 0.85;
+      padding-right: 0.55rem;
+      padding-top: 0.15rem;
+      color: #8c274c;
+    }
+
+    .tome-illustration {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      height: 100%;
+    }
+
+    .tome-quote {
+      font-family: var(--font-script);
+      font-size: 1.95rem;
+      color: #7a1c3f;
+      margin-top: 1rem;
+      line-height: 1.25;
+    }
+
+    .tome-page-number {
+      font-family: var(--font-serif-title);
+      font-size: 0.8rem;
+      color: #7d5628;
+      text-align: center;
+      margin-top: 1.25rem;
+    }
+
+    .tome-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.25rem;
+      margin-top: 1.75rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-spell {
+      padding: 0.7rem 1.55rem;
+      border-radius: 999px;
+      background: rgba(26, 12, 48, 0.85);
+      border: 1px solid rgba(245, 194, 73, 0.5);
+      color: #ffe680;
+      font-family: var(--font-serif-title);
+      font-size: 0.85rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+    }
+
+    .btn-spell:hover:not(:disabled) {
+      background: rgba(245, 194, 73, 0.22);
+      border-color: #ffe680;
+      box-shadow: 0 0 22px rgba(245, 194, 73, 0.45);
+      transform: translateY(-2px);
+    }
+
+    .btn-spell:disabled {
+      opacity: 0.38;
+      cursor: not-allowed;
+    }
+
+    @media (max-width: 768px) {
+      .tome-spread {
+        grid-template-columns: 1fr;
+      }
+      .tome-spread::after {
+        display: none;
+      }
+      .tome-page-right {
+        border-top: 1px dashed rgba(140, 88, 25, 0.35);
+      }
+    }
+
+    /* ==========================================================================
+       9. SECTION TWO: THE ROOM OF LOVE (3D CARDS, ROSES, CANDLES & HEARTS)
+       ========================================================================== */
+    #room-of-love {
+      background: radial-gradient(ellipse at 50% 40%, #2d0d36 0%, #120724 55%, #050712 100%);
+    }
+
+    .love-cards-grid {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      perspective: 1200px;
+    }
+
+    .enchanted-card {
+      position: relative;
+      background: linear-gradient(155deg, rgba(38, 15, 62, 0.78) 0%, rgba(13, 14, 36, 0.88) 100%);
+      border: 1px solid rgba(245, 194, 73, 0.38);
+      border-radius: 22px;
+      padding: 2.3rem 1.85rem;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), inset 0 0 25px rgba(255, 92, 138, 0.08);
+      transform-style: preserve-3d;
+      transition: transform 0.2s ease-out, box-shadow 0.35s ease, border-color 0.35s ease;
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    .enchanted-card:hover {
+      border-color: #ffe680;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8), 0 0 32px rgba(255, 92, 138, 0.32);
+    }
+
+    .card-rose-icon {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 1.25rem auto;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 92, 138, 0.25), rgba(245, 194, 73, 0.08));
+      border: 1px solid rgba(255, 180, 120, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      box-shadow: 0 0 24px rgba(255, 92, 138, 0.35);
+      transition: transform 0.4s ease;
+    }
+
+    .enchanted-card:hover .card-rose-icon {
+      transform: scale(1.14) rotate(8deg);
+    }
+
+    .enchanted-card h3 {
+      font-family: var(--font-serif-title);
+      font-size: 1.35rem;
+      color: #ffe680;
+      margin-bottom: 0.85rem;
+      letter-spacing: 0.06em;
+    }
+
+    .enchanted-card p {
+      font-size: 1.15rem;
+      line-height: 1.65;
+      color: rgba(248, 238, 224, 0.88);
+    }
+
+    .rose-garden-bar {
+      max-width: 720px;
+      margin: 3rem auto 0 auto;
+      padding: 1.35rem 1.75rem;
+      border-radius: 999px;
+      background: rgba(25, 10, 42, 0.72);
+      border: 1px solid rgba(255, 92, 138, 0.38);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      box-shadow: 0 10px 35px rgba(0, 0, 0, 0.5);
+    }
+
+    .rose-bloom-btn {
+      padding: 0.65rem 1.4rem;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #ff5c8a, #b5174b);
+      border: 1px solid #ffb3c6;
+      color: #fff;
+      font-family: var(--font-serif-title);
+      font-size: 0.82rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 0 20px rgba(255, 92, 138, 0.5);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .rose-bloom-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 30px rgba(255, 92, 138, 0.85);
+    }
+
+    /* ==========================================================================
+       10. SECTION THREE: THE SECRET LETTERS (FLOATING WAX-SEALED ENVELOPES)
+       ========================================================================== */
+    #secret-letters {
+      background: radial-gradient(circle at 50% 50%, #190e38 0%, #070a1c 75%, #040610 100%);
+    }
+
+    .envelopes-grid {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 2.25rem;
+    }
+
+    .owl-envelope {
+      position: relative;
+      height: 185px;
+      background: linear-gradient(145deg, #efe0c2 0%, #d8c094 100%);
+      border-radius: 12px;
+      border: 1.5px solid #b58938;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.7), 0 0 24px rgba(245, 194, 73, 0.2);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 1.25rem;
+      overflow: hidden;
+      animation: floatGentle 4.8s ease-in-out infinite;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    }
+
+    .owl-envelope:nth-child(2) { animation-delay: 0.9s; }
+    .owl-envelope:nth-child(3) { animation-delay: 1.8s; }
+    .owl-envelope:nth-child(4) { animation-delay: 2.7s; }
+
+    /* Envelope Triangular Flap */
+    .owl-envelope::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 105px;
+      background: linear-gradient(180deg, #e5d0a8 0%, #cbb07c 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 92%);
+      border-bottom: 2px solid rgba(139, 90, 27, 0.35);
+      box-shadow: 0 6px 14px rgba(44, 24, 16, 0.22);
+      transition: transform 0.45s ease;
+      transform-origin: top center;
+    }
+
+    .owl-envelope:hover {
+      transform: translateY(-10px) scale(1.03);
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.85), 0 0 35px rgba(245, 194, 73, 0.55);
+    }
+
+    .owl-envelope:hover::before {
+      transform: rotateX(22deg);
+    }
+
+    .wax-seal {
+      position: absolute;
+      top: 66px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #c92a42 0%, #8a1126 70%, #590816 100%);
+      border: 2px solid #f5c249;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55), 0 0 18px rgba(255, 92, 138, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffe680;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.15rem;
+      z-index: 3;
+      transition: transform 0.3s ease;
+    }
+
+    .owl-envelope:hover .wax-seal {
+      transform: translateX(-50%) scale(1.12);
+    }
+
+    .envelope-label {
+      font-family: var(--font-serif-title);
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #3d2214;
+      letter-spacing: 0.08em;
+      text-align: center;
+      z-index: 2;
+    }
+
+    /* Parchment Letter Modal */
+    .letter-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 9200;
+      background: rgba(3, 5, 14, 0.85);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+
+    .letter-modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .parchment-scroll-modal {
+      position: relative;
+      width: 100%;
+      max-width: 620px;
+      max-height: 86vh;
+      overflow-y: auto;
+      background: linear-gradient(160deg, #faf0dc 0%, #ead8b5 55%, #dec699 100%);
+      color: #2b170e;
+      border: 3px solid #c4912c;
+      border-radius: 16px;
+      padding: clamp(1.75rem, 4vw, 3rem);
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.9), 0 0 50px rgba(245, 194, 73, 0.4);
+      transform: scale(0.88) translateY(24px);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .letter-modal-backdrop.open .parchment-scroll-modal {
+      transform: scale(1) translateY(0);
+    }
+
+    .close-scroll-btn {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #3d1828;
+      color: #ffe680;
+      border: 1px solid #f5c249;
+      font-size: 1.15rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.25s ease;
+    }
+
+    .close-scroll-btn:hover {
+      transform: rotate(90deg) scale(1.1);
+    }
+
+    /* ==========================================================================
+       11. SECTION FOUR: THE FORBIDDEN FOREST (BIOLUMINESCENT INTERACTIVE REALM)
+       ========================================================================== */
+    #forbidden-forest {
+      background: linear-gradient(180deg, #040610 0%, #05161e 45%, #081c24 75%, #040712 100%);
+      min-height: 88vh;
+    }
+
+    .forest-stage {
+      position: relative;
+      max-width: 1120px;
+      height: 520px;
+      margin: 0 auto;
+      border-radius: 26px;
+      border: 1px solid rgba(114, 239, 221, 0.32);
+      background: radial-gradient(ellipse at 50% 25%, #0c2b36 0%, #05111a 60%, #02060c 100%);
+      overflow: hidden;
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.85), inset 0 0 60px rgba(114, 239, 221, 0.12);
+    }
+
+    #forest-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .forest-trees-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    /* Interactive Bioluminescent Flowers & Runes */
+    .forest-blossom {
+      position: absolute;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(114, 239, 221, 0.35) 0%, rgba(168, 85, 247, 0.15) 60%, transparent 75%);
+      border: 1px solid rgba(114, 239, 221, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.55rem;
+      cursor: pointer;
+      z-index: 5;
+      box-shadow: 0 0 22px rgba(114, 239, 221, 0.55);
+      animation: pulseGlow 2.6s infinite alternate ease-in-out;
+      transition: transform 0.3s ease;
+    }
+
+    .forest-blossom:hover {
+      transform: scale(1.25);
+      box-shadow: 0 0 35px rgba(255, 230, 128, 0.9);
+    }
+
+    .forest-whisper-card {
+      position: absolute;
+      bottom: 1.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 90%;
+      max-width: 580px;
+      padding: 1.25rem 1.75rem;
+      border-radius: 18px;
+      background: rgba(5, 18, 28, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(114, 239, 221, 0.45);
+      text-align: center;
+      z-index: 6;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.75);
+    }
+
+    /* ==========================================================================
+       12. SECTION FIVE: THE STARS OF HANEEN (INTERACTIVE CONSTELLATION SKY)
+       ========================================================================== */
+    #stars-of-haneen {
+      background: radial-gradient(ellipse at 50% 45%, #130c36 0%, #06091c 68%, #03050d 100%);
+    }
+
+    .constellation-stage {
+      position: relative;
+      max-width: 1080px;
+      height: 520px;
+      margin: 0 auto;
+      border-radius: 26px;
+      border: 1px solid rgba(245, 194, 73, 0.35);
+      background: radial-gradient(circle at 50% 50%, rgba(45, 22, 92, 0.45) 0%, rgba(4, 6, 18, 0.96) 100%);
+      overflow: hidden;
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.85), inset 0 0 50px rgba(245, 194, 73, 0.1);
+    }
+
+    #constellation-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      cursor: crosshair;
+    }
+
+    .star-message-banner {
+      position: absolute;
+      top: 1.35rem;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 90%;
+      max-width: 600px;
+      padding: 1rem 1.5rem;
+      border-radius: 16px;
+      background: rgba(11, 13, 36, 0.85);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(245, 194, 73, 0.45);
+      text-align: center;
+      pointer-events: none;
+      z-index: 5;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65);
+    }
+
+    /* ==========================================================================
+       13. SECTION SIX: THE MOST BEAUTIFUL MAGIC (MONUMENTAL HANEEN DISPLAY)
+       ========================================================================== */
+    #most-beautiful-magic {
+      position: relative;
+      min-height: 82vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: radial-gradient(circle at 50% 50%, #2b0f4a 0%, #0e0824 55%, #040610 100%);
+      overflow: hidden;
+    }
+
+    .monumental-aura {
+      position: absolute;
+      width: min(620px, 92vw);
+      height: min(620px, 92vw);
+      border-radius: 50%;
+      border: 1px dashed rgba(245, 194, 73, 0.35);
+      animation: spinSlow 36s linear infinite;
+      pointer-events: none;
+    }
+
+    .monumental-aura::before {
+      content: "";
+      position: absolute;
+      inset: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 92, 138, 0.28);
+    }
+
+    .monumental-name {
+      font-family: var(--font-display);
+      font-size: clamp(3.4rem, 12.5vw, 8.8rem);
+      font-weight: 900;
+      letter-spacing: 0.16em;
+      text-indent: 0.16em;
+      line-height: 1.05;
+      position: relative;
+      z-index: 4;
+      margin: 1rem 0;
+      filter: drop-shadow(0 0 35px rgba(255, 215, 0, 0.65)) drop-shadow(0 0 70px rgba(255, 92, 138, 0.4));
+    }
+
+    .orbiting-hearts-ring {
+      position: relative;
+      z-index: 4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.5rem;
+      margin-top: 1rem;
+      font-size: 1.65rem;
+    }
+
+    /* ==========================================================================
+       14. FINAL SURPRISE: THE CHAMBER OF THE ETERNAL HEART
+       ========================================================================== */
+    #final-chamber {
+      position: relative;
+      min-height: 100vh;
+      padding: 6rem 1.25rem 8rem 1.25rem;
+      background: radial-gradient(circle at 50% 45%, #360d3b 0%, #140726 52%, #03040a 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    #finale-burst-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .giant-heart-altar {
+      position: relative;
+      width: 240px;
+      height: 240px;
+      margin: 1.5rem auto 2.25rem auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 5;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .giant-heart-altar:hover {
+      transform: scale(1.08);
+    }
+
+    .giant-heart-altar:active {
+      transform: scale(0.95);
+    }
+
+    .heart-halo {
+      position: absolute;
+      inset: -18px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 92, 138, 0.45) 0%, rgba(245, 194, 73, 0.25) 45%, transparent 72%);
+      animation: pulseGlow 2s infinite alternate ease-in-out;
+    }
+
+    .giant-heart-svg {
+      width: 185px;
+      height: 185px;
+      filter: drop-shadow(0 0 28px rgba(255, 65, 115, 0.9)) drop-shadow(0 0 55px rgba(255, 215, 0, 0.65));
+      animation: heartBeatMagic 1.75s infinite ease-in-out;
+    }
+
+    @keyframes heartBeatMagic {
+      0%, 100% { transform: scale(1); }
+      18% { transform: scale(1.13); }
+      34% { transform: scale(1.02); }
+      50% { transform: scale(1.16); }
+    }
+
+    .final-revelation-box {
+      position: relative;
+      z-index: 6;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: clamp(1.75rem, 4vw, 3rem);
+      border-radius: 26px;
+      background: linear-gradient(155deg, rgba(28, 10, 48, 0.85), rgba(10, 12, 32, 0.92));
+      border: 1.5px solid rgba(245, 194, 73, 0.55);
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.85), 0 0 45px rgba(255, 92, 138, 0.3);
+      opacity: 0;
+      transform: translateY(28px) scale(0.95);
+      pointer-events: none;
+      transition: opacity 1.1s ease, transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .final-revelation-box.revealed {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .final-quote-main {
+      font-family: var(--font-body);
+      font-size: clamp(1.35rem, 3vw, 2.05rem);
+      line-height: 1.65;
+      color: #fff5dc;
+      margin-bottom: 1.5rem;
+    }
+
+    .final-quote-signature {
+      font-family: var(--font-display);
+      font-size: clamp(1.45rem, 3.4vw, 2.3rem);
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    /* ==========================================================================
+       15. KEYFRAME ANIMATIONS
+       ========================================================================== */
+    @keyframes floatGentle {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-12px); }
+    }
+
+    @keyframes pulseGlow {
+      0% { opacity: 0.72; transform: scale(0.96); }
+      100% { opacity: 1; transform: scale(1.06); }
+    }
+
+    @keyframes pulseStar {
+      0%, 100% { opacity: 0.45; transform: scale(0.85); }
+      50% { opacity: 1; transform: scale(1.2); }
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes buttonSheen {
+      0%, 65% { left: -100%; }
+      100% { left: 160%; }
+    }
+
+    /* Scroll Reveal Utility */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.95s ease, transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-on-scroll.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Custom Wand Sparkle Trail Canvas & Orb -->
+  <canvas id="magic-cursor-canvas"></canvas>
+  <div class="wand-orb" id="wand-orb"></div>
+
+  <!-- Golden Portal Expansion Overlay -->
+  <div id="portal-flash"></div>
+
+  <!-- ========================================================================
+       OPENING SCENE: THE ANCIENT SPELLBOOK GATE
+       ======================================================================== -->
+  <div id="opening-gate" role="dialog" aria-label="Welcome to Haneen's Magical World">
+    <canvas id="opening-particles"></canvas>
+    <div class="book-light-beam"></div>
+
+    <!-- 3D Animated Ancient Spellbook -->
+    <div class="gate-book-stage" id="gate-book-trigger" title="Tap the Ancient Spellbook">
+      <div class="gate-book">
+        <div class="gate-book-back"></div>
+        <div class="gate-book-pages">
+          <div class="gate-book-glow-core"></div>
+        </div>
+        <div class="gate-book-cover">
+          <div class="gate-cover-emblem">H</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="gate-content">
+      <p class="section-eyebrow" style="margin-bottom: 0.4rem;">An Enchanted Chronicle</p>
+      <h1 class="gate-title gold-shimmer-text">HANEEN</h1>
+      <p class="gate-subtitle">Welcome to Haneen's Magical World</p>
+      <button class="btn-magic-portal" id="enter-world-btn" type="button">
+        <span>✦</span>
+        <span>Enter Her World</span>
+        <span>✦</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       FLOATING HUD: CELESTIAL AUDIO & REALM COMPASS NAVIGATION
+       ======================================================================== -->
+  <button class="audio-toggle-btn" id="audio-toggle-btn" type="button" aria-label="Toggle Magical Music">
+    <div class="sound-bars">
+      <span></span><span></span><span></span><span></span>
+    </div>
+    <span id="audio-label">Enchanted Music: Off</span>
+  </button>
+
+  <div id="whisper-toast" aria-live="polite"></div>
+
+  <nav class="realm-nav" aria-label="Magical Realms Navigation">
+    <a href="#castle-realm" class="realm-nav-item active" data-target="castle-realm">
+      <span>🏰</span><span class="realm-nav-label">The Castle</span>
+    </a>
+    <a href="#story-section" class="realm-nav-item" data-target="story-section">
+      <span>📖</span><span class="realm-nav-label">Her Story</span>
+    </a>
+    <a href="#room-of-love" class="realm-nav-item" data-target="room-of-love">
+      <span>🕯️</span><span class="realm-nav-label">Room of Love</span>
+    </a>
+    <a href="#secret-letters" class="realm-nav-item" data-target="secret-letters">
+      <span>✉️</span><span class="realm-nav-label">Secret Letters</span>
+    </a>
+    <a href="#forbidden-forest" class="realm-nav-item" data-target="forbidden-forest">
+      <span>🌿</span><span class="realm-nav-label">Enchanted Woods</span>
+    </a>
+    <a href="#stars-of-haneen" class="realm-nav-item" data-target="stars-of-haneen">
+      <span>✨</span><span class="realm-nav-label">Her Stars</span>
+    </a>
+    <a href="#most-beautiful-magic" class="realm-nav-item" data-target="most-beautiful-magic">
+      <span>👑</span><span class="realm-nav-label">Radiance</span>
+    </a>
+    <a href="#final-chamber" class="realm-nav-item" data-target="final-chamber">
+      <span>❤️</span><span class="realm-nav-label">Eternal Heart</span>
+    </a>
+  </nav>
+
+  <!-- ========================================================================
+       HERO: THE MAGICAL CASTLE AT NIGHT
+       ======================================================================== -->
+  <header id="castle-realm">
+    <canvas id="castle-sky-canvas"></canvas>
+
+    <!-- Illuminated Full Moon -->
+    <div class="magical-moon" id="parallax-moon"></div>
+
+    <!-- Drifting Mystical Clouds -->
+    <div class="cloud-layer">
+      <div class="mist-cloud" style="top: 14%; width: 420px; height: 110px; animation-duration: 58s;"></div>
+      <div class="mist-cloud" style="top: 28%; width: 540px; height: 140px; animation-duration: 74s; animation-delay: -22s;"></div>
+      <div class="mist-cloud" style="top: 42%; width: 380px; height: 95px; animation-duration: 48s; animation-delay: -10s;"></div>
+    </div>
+
+    <!-- Floating Candles & Golden Butterflies -->
+    <div class="floating-candles-container" id="floating-candles-layer"></div>
+
+    <!-- Hero Title -->
+    <div class="castle-hero-header">
+      <div class="section-eyebrow">The Magic of Love</div>
+      <h1 class="gold-shimmer-text">HANEEN</h1>
+      <p>“Under a sky woven of stardust and ancient spells, every tower of this castle glows in honor of the brightest soul ever known.”</p>
+    </div>
+
+    <!-- Hogwarts-Inspired Enchanted Castle Silhouette & Illuminated Spires -->
+    <div class="castle-parallax-wrap" id="parallax-castle">
+      <svg class="castle-svg" viewBox="0 0 1440 540" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax slice">
+        <defs>
+          <linearGradient id="castleBodyGrad" x1="720" y1="60" x2="720" y2="540" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#191136"/>
+            <stop offset="55%" stop-color="#0d0921"/>
+            <stop offset="100%" stop-color="#04050e"/>
+          </linearGradient>
+          <linearGradient id="cliffGrad" x1="720" y1="340" x2="720" y2="540" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#0a0818"/>
+            <stop offset="100%" stop-color="#03040a"/>
+          </linearGradient>
+          <radialGradient id="castleAura" cx="50%" cy="45%" r="50%">
+            <stop offset="0%" stop-color="#f5c249" stop-opacity="0.28"/>
+            <stop offset="60%" stop-color="#7b2cbf" stop-opacity="0.1"/>
+            <stop offset="100%" stop-color="#040610" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+
+        <!-- Ambient Golden Aura Behind Castle -->
+        <ellipse cx="720" cy="290" rx="520" ry="210" fill="url(#castleAura)"/>
+
+        <!-- Distant Misty Mountain Ridge -->
+        <path d="M0 440 L180 350 L360 410 L540 310 L740 370 L940 295 L1160 385 L1320 330 L1440 395 L1440 540 L0 540 Z" fill="#090b1d" opacity="0.85"/>
+
+        <!-- Grand Enchanted Castle Architecture -->
+        <g fill="url(#castleBodyGrad)" stroke="#2b1d52" stroke-width="1.2">
+          <!-- Left Outer Viaduct & Bridge -->
+          <path d="M230 410 L430 375 L430 420 L230 445 Z"/>
+          <path d="M250 412 Q270 392 290 407 Q310 387 330 402 Q350 382 370 397 Q390 377 410 392" stroke="#f5c249" stroke-opacity="0.35" fill="none"/>
+
+          <!-- Left Astronomy Spire -->
+          <rect x="360" y="210" width="44" height="190"/>
+          <polygon points="354,210 382,115 410,210"/>
+          <line x1="382" y1="115" x2="382" y2="88" stroke="#ffe680" stroke-width="2"/>
+
+          <!-- Left Twin Turrets -->
+          <rect x="425" y="185" width="54" height="215"/>
+          <polygon points="418,185 452,95 486,185"/>
+          <rect x="492" y="150" width="64" height="250"/>
+          <polygon points="484,150 524,52 564,150"/>
+          <line x1="524" y1="52" x2="524" y2="25" stroke="#ffe680" stroke-width="2"/>
+
+          <!-- Central Great Hall & Grand Clock Tower -->
+          <rect x="570" y="220" width="190" height="185"/>
+          <polygon points="562,220 665,145 768,220"/>
+          <!-- Central High Keep -->
+          <rect x="640" y="95" width="76" height="295"/>
+          <polygon points="630,95 678,12 726,95"/>
+          <line x1="678" y1="12" x2="678" y2="-10" stroke="#ffe680" stroke-width="2.5"/>
+
+          <!-- Right Royal Chamber Towers -->
+          <rect x="750" y="140" width="68" height="260"/>
+          <polygon points="742,140 784,42 826,140"/>
+          <rect x="832" y="175" width="58" height="225"/>
+          <polygon points="824,175 861,85 898,175"/>
+          <rect x="905" y="205" width="48" height="195"/>
+          <polygon points="898,205 929,118 960,205"/>
+
+          <!-- Right Cloister & Observatory -->
+          <rect x="965" y="265" width="115" height="135"/>
+          <path d="M975 265 Q1022 210 1070 265 Z"/>
+        </g>
+
+        <!-- Glowing Golden Castle Windows -->
+        <g fill="#ffd86b">
+          <!-- Great Hall Tall Arched Windows -->
+          <rect class="castle-window-glow" x="592" y="250" width="12" height="36" rx="6"/>
+          <rect class="castle-window-glow" x="618" y="250" width="12" height="36" rx="6"/>
+          <rect class="castle-window-glow" x="644" y="250" width="12" height="36" rx="6"/>
+          <rect class="castle-window-glow" x="698" y="250" width="12" height="36" rx="6"/>
+          <rect class="castle-window-glow" x="724" y="250" width="12" height="36" rx="6"/>
+          <!-- Tower Windows -->
+          <rect class="castle-window-glow" x="671" y="120" width="14" height="26" rx="7"/>
+          <rect class="castle-window-glow" x="671" y="165" width="14" height="26" rx="7"/>
+          <rect class="castle-window-glow" x="518" y="175" width="12" height="24" rx="6"/>
+          <rect class="castle-window-glow" x="518" y="218" width="12" height="24" rx="6"/>
+          <rect class="castle-window-glow" x="778" y="168" width="12" height="24" rx="6"/>
+          <rect class="castle-window-glow" x="778" y="212" width="12" height="24" rx="6"/>
+          <rect class="castle-window-glow" x="447" y="215" width="10" height="20" rx="5"/>
+          <rect class="castle-window-glow" x="856" y="205" width="10" height="20" rx="5"/>
+          <rect class="castle-window-glow" x="377" y="235" width="9" height="18" rx="4.5"/>
+          <rect class="castle-window-glow" x="924" y="230" width="9" height="18" rx="4.5"/>
+          <!-- Rose Heart Window in Central Keep -->
+          <circle cx="678" cy="215" r="14" fill="#ff6b8b" opacity="0.85"/>
+        </g>
+
+        <!-- Dramatic Rocky Cliffside -->
+        <path d="M0 465 L210 420 L380 390 L530 385 L680 375 L860 382 L1040 392 L1230 425 L1440 460 L1440 540 L0 540 Z" fill="url(#cliffGrad)"/>
+      </svg>
+    </div>
+
+    <div class="castle-bottom-mist"></div>
+  </header>
+
+  <!-- ========================================================================
+       SECTION ONE: THE STORY OF HANEEN (INTERACTIVE ANCIENT BOOK)
+       ======================================================================== -->
+  <section id="story-section" class="magic-section">
+    <div class="section-header reveal-on-scroll">
+      <div class="section-eyebrow">Chapter I • The Grand Library</div>
+      <h2 class="section-title gold-shimmer-text">The Story of Haneen</h2>
+      <p class="section-subtitle">Turn the enchanted pages of the ancient chronicle written in gold ink and starlight.</p>
+    </div>
+
+    <div class="spellbook-arena reveal-on-scroll">
+      <div class="ancient-tome" id="interactive-tome">
+        <div class="tome-spread" id="tome-spread">
+          <!-- Left Page: Story Narrative -->
+          <div class="tome-page" id="tome-left-page">
+            <div>
+              <div class="tome-chapter-tag" id="tome-chapter">Prologue • A Spark in the Dark</div>
+              <h3 class="tome-heading" id="tome-title">When Magic Learned Her Name</h3>
+              <p class="tome-text" id="tome-body">
+                Long before wands were carved from phoenix feathers or castles rose above misty lakes, the universe whispered a single name into the night sky: Haneen. From that first breath of stardust, every ordinary moment gained the power to shimmer like a spell.
+              </p>
+            </div>
+            <div class="tome-page-number" id="tome-page-num-left">— Page I —</div>
+          </div>
+
+          <!-- Right Page: Illuminated Emblem & Poetic Verse -->
+          <div class="tome-page tome-page-right" id="tome-right-page">
+            <div class="tome-illustration">
+              <div id="tome-emblem" style="font-size: 3.6rem; filter: drop-shadow(0 4px 12px rgba(184,134,11,0.45));">📜✨</div>
+              <p class="tome-quote" id="tome-quote">“Some souls do not merely walk through the world—they enchant everything they touch.”</p>
+            </div>
+            <div class="tome-page-number" id="tome-page-num-right">— Page II —</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tome-controls">
+        <button class="btn-spell" id="prev-page-btn" type="button" disabled>← Previous Page</button>
+        <span class="font-title" id="chapter-indicator" style="color: #f5c249; font-size: 0.85rem; letter-spacing: 0.16em;">Folio 1 of 4</span>
+        <button class="btn-spell" id="next-page-btn" type="button">Turn Page →</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="realm-divider"><span></span><span style="flex:0; color:#f5c249;">✦</span><span></span></div>
+
+  <!-- ========================================================================
+       SECTION TWO: THE ROOM OF LOVE (ENCHANTED CANDLES, ROSES & 3D CARDS)
+       ======================================================================== -->
+  <section id="room-of-love" class="magic-section">
+    <div class="section-header reveal-on-scroll">
+      <div class="section-eyebrow">Chapter II • The Sanctuary of Hearts</div>
+      <h2 class="section-title gold-shimmer-text">The Room of Love</h2>
+      <p class="section-subtitle">A hidden chamber where floating candles never fade and crimson roses bloom with every heartbeat.</p>
+    </div>
+
+    <div class="love-cards-grid reveal-on-scroll">
+      <article class="enchanted-card tilt-card">
+        <div class="card-rose-icon">🌹</div>
+        <h3>The Grace of Her Smile</h3>
+        <p>Like warm candlelight breaking through a midnight storm, Haneen’s smile turns the quietest room into a sanctuary of pure warmth and wonder.</p>
+      </article>
+
+      <article class="enchanted-card tilt-card">
+        <div class="card-rose-icon">🕯️</div>
+        <h3>The Gentleness of Her Heart</h3>
+        <p>No spell in any ancient grimoire compares to the kindness she carries—a rare, effortless magic that heals, uplifts, and inspires.</p>
+      </article>
+
+      <article class="enchanted-card tilt-card">
+        <div class="card-rose-icon">💖</div>
+        <h3>An Eternal Devotion</h3>
+        <p>In every lifetime and across every enchanted realm, my heart would still recognize Haneen in an instant and choose her all over again.</p>
+      </article>
+    </div>
+
+    <div class="rose-garden-bar reveal-on-scroll">
+      <div style="display:flex; align-items:center; gap:0.75rem;">
+        <span style="font-size:1.5rem;">🥀✨</span>
+        <span class="font-body" style="font-size:1.15rem; color:#ffdfe8;">Cast a spell to bloom an enchanted rose & release floating hearts:</span>
+      </div>
+      <button class="rose-bloom-btn" id="bloom-rose-btn" type="button">Bloom Enchanted Rose ♥</button>
+    </div>
+  </section>
+
+  <div class="realm-divider"><span></span><span style="flex:0; color:#f5c249;">✦</span><span></span></div>
+
+  <!-- ========================================================================
+       SECTION THREE: THE SECRET LETTERS (FLOATING WAX-SEALED ENVELOPES)
+       ======================================================================== -->
+  <section id="secret-letters" class="magic-section">
+    <div class="section-header reveal-on-scroll">
+      <div class="section-eyebrow">Chapter III • The Midnight Owlery</div>
+      <h2 class="section-title gold-shimmer-text">The Secret Letters</h2>
+      <p class="section-subtitle">Tap any floating wax-sealed parchment to break the golden crest and read a hidden confession.</p>
+    </div>
+
+    <div class="envelopes-grid reveal-on-scroll">
+      <div class="owl-envelope" data-letter="0" role="button" tabindex="0" aria-label="Open Letter I">
+        <div class="wax-seal">H</div>
+        <div class="envelope-label">Letter I • On Your Light</div>
+      </div>
+
+      <div class="owl-envelope" data-letter="1" role="button" tabindex="0" aria-label="Open Letter II">
+        <div class="wax-seal">✦</div>
+        <div class="envelope-label">Letter II • In Quiet Moments</div>
+      </div>
+
+      <div class="owl-envelope" data-letter="2" role="button" tabindex="0" aria-label="Open Letter III">
+        <div class="wax-seal">♥</div>
+        <div class="envelope-label">Letter III • Across All Worlds</div>
+      </div>
+
+      <div class="owl-envelope" data-letter="3" role="button" tabindex="0" aria-label="Open Letter IV">
+        <div class="wax-seal">👑</div>
+        <div class="envelope-label">Letter IV • A Promise in Gold</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modal for Unfolded Parchment Letter -->
+  <div class="letter-modal-backdrop" id="letter-modal" role="dialog" aria-modal="true">
+    <div class="parchment-scroll-modal">
+      <button class="close-scroll-btn" id="close-letter-btn" type="button" aria-label="Close Letter">✕</button>
+      <div class="tome-chapter-tag" id="modal-letter-tag">Owl Post • Sealed in Crimson Wax</div>
+      <h3 class="tome-heading" id="modal-letter-title">Dearest Haneen,</h3>
+      <p class="tome-text" id="modal-letter-content" style="margin-bottom: 1.5rem;"></p>
+      <p class="font-script" style="font-size: 2rem; color: #7a1c3f; text-align: right;">Forever enchanted by you ♥</p>
+    </div>
+  </div>
+
+  <div class="realm-divider"><span></span><span style="flex:0; color:#f5c249;">✦</span><span></span></div>
+
+  <!-- ========================================================================
+       SECTION FOUR: THE FORBIDDEN FOREST (BIOLUMINESCENT INTERACTIVE REALM)
+       ======================================================================== -->
+  <section id="forbidden-forest" class="magic-section">
+    <div class="section-header reveal-on-scroll">
+      <div class="section-eyebrow">Chapter IV • The Whispering Woods</div>
+      <h2 class="section-title gold-shimmer-text">The Forbidden Forest</h2>
+      <p class="section-subtitle">Step beneath ancient silver trees where fireflies dance and glowing moonflowers guard secret blessings. Tap the glowing blossoms.</p>
+    </div>
+
+    <div class="forest-stage reveal-on-scroll" id="forest-stage">
+      <canvas id="forest-canvas"></canvas>
+
+      <!-- Stylized Silhouette Forest Canopy -->
+      <svg class="forest-trees-svg" viewBox="0 0 1200 520" preserveAspectRatio="none">
+        <path d="M0 520 L0 120 Q45 180 35 520 Z" fill="#02070d"/>
+        <path d="M85 520 L95 70 Q135 160 125 520 Z" fill="#030a12"/>
+        <path d="M1070 520 L1085 65 Q1125 170 1115 520 Z" fill="#030a12"/>
+        <path d="M1155 520 L1165 110 Q1200 185 1200 520 Z" fill="#02070d"/>
+        <!-- Glowing Misty Forest Floor -->
+        <ellipse cx="600" cy="510" rx="580" ry="55" fill="#72efdd" opacity="0.08"/>
+      </svg>
+
+      <!-- Clickable Bioluminescent Moonflowers -->
+      <button class="forest-blossom" style="top: 28%; left: 20%;" data-whisper="Even in the deepest, most mysterious forest, Haneen’s name shines like a guiding lantern." type="button" aria-label="Glowing Moonflower 1">🪷</button>
+      <button class="forest-blossom" style="top: 22%; right: 22%;" data-whisper="The fireflies gather tonight to celebrate a soul sweeter than midnight nectar." type="button" aria-label="Glowing Moonflower 2">🦋</button>
+      <button class="forest-blossom" style="top: 52%; left: 36%;" data-whisper="Every ancient tree whispers: 'She is rare, she is precious, she is pure magic.'" type="button" aria-label="Glowing Moonflower 3">🌿</button>
+      <button class="forest-blossom" style="top: 48%; right: 34%;" data-whisper="No enchantment in the woods is stronger than the warmth Haneen brings to life." type="button" aria-label="Glowing Moonflower 4">✨</button>
+
+      <div class="forest-whisper-card">
+        <div class="font-title" style="font-size: 0.75rem; letter-spacing: 0.2em; color: #72efdd; text-transform: uppercase; margin-bottom: 0.35rem;">Forest Whisper</div>
+        <p id="forest-whisper-text" style="font-size: 1.2rem; font-style: italic; color: #e6fffb;">
+          Touch any glowing blossom or golden butterfly in the woods to awaken its secret message for Haneen...
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="realm-divider"><span></span><span style="flex:0; color:#f5c249;">✦</span><span></span></div>
+
+  <!-- ========================================================================
+       SECTION FIVE: THE STARS OF HANEEN (INTERACTIVE CONSTELLATION SKY)
+       ======================================================================== -->
+  <section id="stars-of-haneen" class="magic-section">
+    <div class="section-header reveal-on-scroll">
+      <div class="section-eyebrow">Chapter V • The Astronomy Tower</div>
+      <h2 class="section-title gold-shimmer-text">The Stars of Haneen</h2>
+      <p class="section-subtitle">Click or tap the bright golden stars in the night sky to weave constellations and reveal celestial wishes.</p>
+    </div>
+
+    <div class="constellation-stage reveal-on-scroll">
+      <div class="star-message-banner">
+        <div class="font-title" id="star-title" style="font-size: 0.78rem; letter-spacing: 0.22em; color: #ffe680; text-transform: uppercase; margin-bottom: 0.25rem;">Celestial Observatory</div>
+        <p id="star-message" style="font-size: 1.18rem; font-style: italic; color: #fff6dc;">
+          Tap any glowing star below to illuminate Haneen’s constellation...
+        </p>
+      </div>
+      <canvas id="constellation-canvas"></canvas>
+    </div>
+  </section>
+
+  <div class="realm-divider"><span></span><span style="flex:0; color:#f5c249;">✦</span><span></span></div>
+
+  <!-- ========================================================================
+       SECTION SIX: THE MOST BEAUTIFUL MAGIC (MONUMENTAL RADIANCE)
+       ======================================================================== -->
+  <section id="most-beautiful-magic" class="magic-section">
+    <div class="monumental-aura"></div>
+    <div class="reveal-on-scroll" style="position: relative; z-index: 4; padding: 0 1rem;">
+      <div class="section-eyebrow">Chapter VI • The Heart of Every Spell</div>
+      <p class="section-subtitle" style="margin-bottom: 0.5rem;">Of all the wonders ever written in the stars, one name outshines them all:</p>
+      <h2 class="monumental-name gold-shimmer-text">HANEEN</h2>
+      <p class="section-subtitle" style="max-width: 620px; margin: 0 auto;">
+        A symphony of grace, warmth, and wonder—forever radiant, forever unforgettable.
+      </p>
+      <div class="orbiting-hearts-ring">
+        <span style="animation: floatGentle 2.5s infinite ease-in-out;">✨</span>
+        <span style="animation: floatGentle 2.5s infinite ease-in-out 0.4s; color:#ff5c8a;">❤️</span>
+        <span style="animation: floatGentle 2.5s infinite ease-in-out 0.8s; color:#ffe680;">👑</span>
+        <span style="animation: floatGentle 2.5s infinite ease-in-out 1.2s; color:#ff5c8a;">❤️</span>
+        <span style="animation: floatGentle 2.5s infinite ease-in-out 1.6s;">✨</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       FINAL SURPRISE: THE CHAMBER OF THE ETERNAL HEART
+       ======================================================================== -->
+  <footer id="final-chamber">
+    <canvas id="finale-burst-canvas"></canvas>
+
+    <div class="section-header reveal-on-scroll" style="margin-bottom: 1rem;">
+      <div class="section-eyebrow">The Final Chamber • A Sacred Secret</div>
+      <h2 class="section-title gold-shimmer-text">Touch the Eternal Heart</h2>
+      <p class="section-subtitle">Tap the glowing crystal heart below to unlock the final enchantment.</p>
+    </div>
+
+    <!-- Giant Interactive Glowing Heart -->
+    <div class="giant-heart-altar reveal-on-scroll" id="giant-heart-btn" role="button" tabindex="0" aria-label="Click the giant glowing heart to reveal the final message">
+      <div class="heart-halo"></div>
+      <svg class="giant-heart-svg" viewBox="0 0 200 185" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="eternalHeartGrad" cx="40%" cy="32%" r="68%">
+            <stop offset="0%" stop-color="#fff0f5"/>
+            <stop offset="28%" stop-color="#ff6b95"/>
+            <stop offset="68%" stop-color="#d91e5b"/>
+            <stop offset="100%" stop-color="#6e092b"/>
+          </radialGradient>
+          <linearGradient id="goldRimGrad" x1="0" y1="0" x2="200" y2="185" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#fff5b8"/>
+            <stop offset="50%" stop-color="#f5c249"/>
+            <stop offset="100%" stop-color="#b8860b"/>
+          </linearGradient>
+        </defs>
+        <path d="M100 172 C100 172 16 118 16 58 C16 28 40 10 66 10 C83 10 95 20 100 31 C105 20 117 10 134 10 C160 10 184 28 184 58 C184 118 100 172 100 172 Z"
+              fill="url(#eternalHeartGrad)"
+              stroke="url(#goldRimGrad)"
+              stroke-width="4.5"/>
+        <!-- Inner Specular Sheen -->
+        <path d="M52 36 C40 42 35 55 38 68" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity="0.65"/>
+      </svg>
+    </div>
+
+    <!-- Final Revealed Love Message -->
+    <div class="final-revelation-box" id="final-revelation-box">
+      <p class="final-quote-main">
+        “Somewhere between magic and reality, there is a world that becomes more beautiful just because Haneen exists.”
+      </p>
+      <p class="final-quote-signature gold-shimmer-text">
+        You're the most beautiful kind of magic. ❤️
+      </p>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       JAVASCRIPT: MAGIC ENGINE, AUDIO SYNTHESIS & INTERACTIVE REALMS
+       ======================================================================== -->
+  <script>
+    (function () {
+      "use strict";
+
+      /* ----------------------------------------------------------------------
+         1. CELESTIAL WEB AUDIO API MUSIC BOX & AMBIENT PAD (NO AUTOPLAY)
+         ---------------------------------------------------------------------- */
+      class MagicalAudioEngine {
+        constructor() {
+          this.ctx = null;
+          this.isPlaying = false;
+          this.intervalId = null;
+          this.masterGain = null;
+          // Enchanted Celesta / Harp Arpeggio Frequencies (D Minor / F Major Magical Theme)
+          this.notes = [
+            293.66, 349.23, 440.00, 523.25, 659.25, 587.33, 440.00, 349.23,
+            261.63, 329.63, 392.00, 493.88, 587.33, 523.25, 392.00, 329.63,
+            220.00, 261.63, 349.23, 440.00, 523.25, 493.88, 440.00, 349.23
+          ];
+          this.step = 0;
+        }
+
+        init() {
+          if (!this.ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            this.ctx = new AudioCtx();
+            this.masterGain = this.ctx.createGain();
+            this.masterGain.gain.value = 0.22;
+            this.masterGain.connect(this.ctx.destination);
+          }
+          if (this.ctx.state === "suspended") {
+            this.ctx.resume();
+          }
+        }
+
+        playBellNote(freq, duration = 2.4, volume = 0.18) {
+          if (!this.ctx || !this.isPlaying) return;
+          const now = this.ctx.currentTime;
+
+          // Primary bell sine oscillator
+          const osc1 = this.ctx.createOscillator();
+          const osc2 = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+
+          osc1.type = "sine";
+          osc1.frequency.setValueAtTime(freq, now);
+
+          // Harmonic shimmer overtone (octave + fifth)
+          osc2.type = "triangle";
+          osc2.frequency.setValueAtTime(freq * 2, now);
+
+          const overtoneGain = this.ctx.createGain();
+          overtoneGain.gain.value = 0.16;
+
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(volume, now + 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+          osc1.connect(gain);
+          osc2.connect(overtoneGain);
+          overtoneGain.connect(gain);
+          gain.connect(this.masterGain);
+
+          osc1.start(now);
+          osc2.start(now);
+          osc1.stop(now + duration + 0.05);
+          osc2.stop(now + duration + 0.05);
+        }
+
+        playSparkleChime() {
+          if (!this.ctx || !this.isPlaying) return;
+          const sparkleFreqs = [880, 1174.66, 1318.51, 1760];
+          sparkleFreqs.forEach((f, idx) => {
+            setTimeout(() => this.playBellNote(f, 1.4, 0.09), idx * 75);
+          });
+        }
+
+        start() {
+          this.init();
+          if (this.isPlaying) return;
+          this.isPlaying = true;
+          this.updateUI();
+
+          this.intervalId = setInterval(() => {
+            if (!this.isPlaying) return;
+            const freq = this.notes[this.step % this.notes.length];
+            this.playBellNote(freq, 2.8, 0.16);
+            if (this.step % 4 === 0) {
+              this.playBellNote(freq * 0.5, 3.8, 0.12);
+            }
+            this.step++;
+          }, 680);
+        }
+
+        stop() {
+          this.isPlaying = false;
+          if (this.intervalId) {
+            clearInterval(this.intervalId);
+            this.intervalId = null;
+          }
+          this.updateUI();
+        }
+
+        toggle() {
+          if (this.isPlaying) {
+            this.stop();
+          } else {
+            this.start();
+          }
+        }
+
+        updateUI() {
+          const btn = document.getElementById("audio-toggle-btn");
+          const label = document.getElementById("audio-label");
+          if (this.isPlaying) {
+            btn.classList.add("playing");
+            label.textContent = "Enchanted Music: On";
+          } else {
+            btn.classList.remove("playing");
+            label.textContent = "Enchanted Music: Off";
+          }
+        }
+      }
+
+      const magicAudio = new MagicalAudioEngine();
+
+      document.getElementById("audio-toggle-btn").addEventListener("click", () => {
+        magicAudio.toggle();
+      });
+
+      /* ----------------------------------------------------------------------
+         2. GLOBAL WAND CURSOR & CLICK BURST PARTICLE SYSTEM
+         ---------------------------------------------------------------------- */
+      const cursorCanvas = document.getElementById("magic-cursor-canvas");
+      const cursorCtx = cursorCanvas.getContext("2d");
+      const wandOrb = document.getElementById("wand-orb");
+      let trailParticles = [];
+
+      function resizeCursorCanvas() {
+        cursorCanvas.width = window.innerWidth;
+        cursorCanvas.height = window.innerHeight;
+      }
+      window.addEventListener("resize", resizeCursorCanvas);
+      resizeCursorCanvas();
+
+      function spawnSparkles(x, y, count = 4, isHeartBurst = false) {
+        const colors = ["#ffe680", "#f5c249", "#ffffff", "#ff6b95", "#72efdd"];
+        for (let i = 0; i < count; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = isHeartBurst ? (1.2 + Math.random() * 4.5) : (0.3 + Math.random() * 1.4);
+          trailParticles.push({
+            x,
+            y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - (isHeartBurst ? 1.2 : 0.4),
+            size: isHeartBurst ? (3 + Math.random() * 4) : (1.5 + Math.random() * 2.5),
+            alpha: 1,
+            decay: 0.018 + Math.random() * 0.02,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            isHeart: isHeartBurst && Math.random() > 0.55
+          });
+        }
+      }
+
+      window.addEventListener("mousemove", (e) => {
+        wandOrb.style.left = e.clientX + "px";
+        wandOrb.style.top = e.clientY + "px";
+        spawnSparkles(e.clientX, e.clientY, 2, false);
+      });
+
+      window.addEventListener("click", (e) => {
+        spawnSparkles(e.clientX, e.clientY, 16, true);
+      });
+
+      window.addEventListener("touchstart", (e) => {
+        if (e.touches && e.touches[0]) {
+          spawnSparkles(e.touches[0].clientX, e.touches[0].clientY, 14, true);
+        }
+      }, { passive: true });
+
+      function drawHeartShape(ctx, x, y, size, color, alpha) {
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = color;
+        ctx.translate(x, y);
+        ctx.beginPath();
+        ctx.moveTo(0, size * 0.3);
+        ctx.bezierCurveTo(-size, -size * 0.5, -size * 1.6, size * 0.6, 0, size * 1.5);
+        ctx.bezierCurveTo(size * 1.6, size * 0.6, size, -size * 0.5, 0, size * 0.3);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function animateCursorParticles() {
+        cursorCtx.clearRect(0, 0, cursorCanvas.width, cursorCanvas.height);
+        for (let i = trailParticles.length - 1; i >= 0; i--) {
+          const p = trailParticles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.alpha -= p.decay;
+          if (p.alpha <= 0) {
+            trailParticles.splice(i, 1);
+            continue;
+          }
+          if (p.isHeart) {
+            drawHeartShape(cursorCtx, p.x, p.y, p.size * 1.4, p.color, p.alpha);
+          } else {
+            cursorCtx.save();
+            cursorCtx.globalAlpha = p.alpha;
+            cursorCtx.fillStyle = p.color;
+            cursorCtx.shadowBlur = 10;
+            cursorCtx.shadowColor = p.color;
+            cursorCtx.beginPath();
+            cursorCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+            cursorCtx.fill();
+            cursorCtx.restore();
+          }
+        }
+        requestAnimationFrame(animateCursorParticles);
+      }
+      animateCursorParticles();
+
+      /* ----------------------------------------------------------------------
+         3. OPENING CINEMATIC SPELLBOOK GATE
+         ---------------------------------------------------------------------- */
+      const openingGate = document.getElementById("opening-gate");
+      const openingCanvas = document.getElementById("opening-particles");
+      const oCtx = openingCanvas.getContext("2d");
+      let gateActive = true;
+      let gateDust = [];
+
+      function resizeOpeningCanvas() {
+        openingCanvas.width = window.innerWidth;
+        openingCanvas.height = window.innerHeight;
+      }
+      resizeOpeningCanvas();
+      window.addEventListener("resize", resizeOpeningCanvas);
+
+      for (let i = 0; i < 85; i++) {
+        gateDust.push({
+          x: Math.random() * openingCanvas.width,
+          y: Math.random() * openingCanvas.height,
+          r: 1 + Math.random() * 2.6,
+          vy: -0.35 - Math.random() * 0.9,
+          vx: (Math.random() - 0.5) * 0.4,
+          alpha: 0.2 + Math.random() * 0.8
+        });
+      }
+
+      function animateGateParticles() {
+        if (!gateActive) return;
+        oCtx.clearRect(0, 0, openingCanvas.width, openingCanvas.height);
+        gateDust.forEach((d) => {
+          d.y += d.vy;
+          d.x += d.vx;
+          if (d.y < -10) {
+            d.y = openingCanvas.height + 10;
+            d.x = Math.random() * openingCanvas.width;
+          }
+          oCtx.save();
+          oCtx.globalAlpha = d.alpha;
+          oCtx.fillStyle = "#ffe680";
+          oCtx.shadowBlur = 12;
+          oCtx.shadowColor = "#f5c249";
+          oCtx.beginPath();
+          oCtx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+          oCtx.fill();
+          oCtx.restore();
+        });
+        requestAnimationFrame(animateGateParticles);
+      }
+      animateGateParticles();
+
+      // Automatically open the ancient book after 650ms for cinematic reveal
+      setTimeout(() => {
+        openingGate.classList.add("book-awake");
+      }, 650);
+
+      document.getElementById("gate-book-trigger").addEventListener("click", () => {
+        openingGate.classList.add("book-awake");
+      });
+
+      document.getElementById("enter-world-btn").addEventListener("click", () => {
+        const portalFlash = document.getElementById("portal-flash");
+        portalFlash.classList.add("active");
+        // Start magical music upon explicit user interaction
+        magicAudio.start();
+        magicAudio.playSparkleChime();
+
+        setTimeout(() => {
+          openingGate.classList.add("portal-opened");
+          portalFlash.classList.remove("active");
+          setTimeout(() => {
+            gateActive = false;
+            openingGate.style.display = "none";
+          }, 1400);
+        }, 450);
+      });
+
+      /* ----------------------------------------------------------------------
+         4. MAGICAL CASTLE SKY, FLOATING CANDLES, BUTTERFLIES & PARALLAX
+         ---------------------------------------------------------------------- */
+      const castleCanvas = document.getElementById("castle-sky-canvas");
+      const cCtx = castleCanvas.getContext("2d");
+      let skyStars = [];
+      let risingHearts = [];
+
+      function initCastleSky() {
+        castleCanvas.width = window.innerWidth;
+        castleCanvas.height = document.getElementById("castle-realm").offsetHeight;
+        skyStars = [];
+        for (let i = 0; i < 140; i++) {
+          skyStars.push({
+            x: Math.random() * castleCanvas.width,
+            y: Math.random() * (castleCanvas.height * 0.72),
+            r: 0.7 + Math.random() * 1.9,
+            twinkle: Math.random() * Math.PI * 2,
+            speed: 0.02 + Math.random() * 0.03
+          });
+        }
+        risingHearts = [];
+        for (let i = 0; i < 18; i++) {
+          risingHearts.push({
+            x: Math.random() * castleCanvas.width,
+            y: castleCanvas.height * (0.4 + Math.random() * 0.6),
+            size: 5 + Math.random() * 6,
+            vy: -0.35 - Math.random() * 0.55,
+            sway: Math.random() * Math.PI * 2,
+            alpha: 0.25 + Math.random() * 0.45
+          });
+        }
+      }
+      initCastleSky();
+      window.addEventListener("resize", initCastleSky);
+
+      function animateCastleSky() {
+        cCtx.clearRect(0, 0, castleCanvas.width, castleCanvas.height);
+
+        // Twinkling Stars
+        skyStars.forEach((s) => {
+          s.twinkle += s.speed;
+          const alpha = 0.35 + Math.sin(s.twinkle) * 0.55;
+          cCtx.save();
+          cCtx.globalAlpha = Math.max(0.1, alpha);
+          cCtx.fillStyle = "#fff8dc";
+          cCtx.shadowBlur = 8;
+          cCtx.shadowColor = "#ffe680";
+          cCtx.beginPath();
+          cCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          cCtx.fill();
+          cCtx.restore();
+        });
+
+        // Floating Glowing Hearts
+        risingHearts.forEach((h) => {
+          h.y += h.vy;
+          h.sway += 0.02;
+          const drawX = h.x + Math.sin(h.sway) * 18;
+          if (h.y < -30) {
+            h.y = castleCanvas.height + 20;
+            h.x = Math.random() * castleCanvas.width;
+          }
+          drawHeartShape(cCtx, drawX, h.y, h.size, "#ff6b95", h.alpha);
+        });
+
+        requestAnimationFrame(animateCastleSky);
+      }
+      animateCastleSky();
+
+      // Populate Floating Enchanted Candles & Golden Butterflies
+      const candlesLayer = document.getElementById("floating-candles-layer");
+      const candlePositions = [
+        { left: "10%", top: "24%", delay: "0s" },
+        { left: "18%", top: "44%", delay: "1.1s" },
+        { left: "28%", top: "31%", delay: "0.5s" },
+        { left: "72%", top: "29%", delay: "1.6s" },
+        { left: "82%", top: "45%", delay: "0.8s" },
+        { left: "90%", top: "26%", delay: "2.1s" },
+        { left: "42%", top: "38%", delay: "1.3s" },
+        { left: "58%", top: "36%", delay: "0.4s" }
+      ];
+
+      candlePositions.forEach((pos) => {
+        const candle = document.createElement("div");
+        candle.className = "magic-candle";
+        candle.style.left = pos.left;
+        candle.style.top = pos.top;
+        candle.style.animationDuration = (2.8 + Math.random() * 1.4) + "s";
+        candle.style.animationDelay = pos.delay;
+        candlesLayer.appendChild(candle);
+      });
+
+      // Add 4 Animated Golden Butterflies
+      const butterflyCoords = [
+        { left: "22%", top: "36%", delay: "0s" },
+        { left: "68%", top: "34%", delay: "-4s" },
+        { left: "45%", top: "48%", delay: "-8s" },
+        { left: "76%", top: "52%", delay: "-12s" }
+      ];
+
+      butterflyCoords.forEach((b) => {
+        const bf = document.createElement("div");
+        bf.className = "golden-butterfly";
+        bf.style.left = b.left;
+        bf.style.top = b.top;
+        bf.style.animationDelay = b.delay;
+        bf.innerHTML = `
+          <svg viewBox="0 0 40 34" width="28" height="24" fill="none">
+            <path class="butterfly-wing-left" d="M20 17 C12 2 2 4 4 16 C5 24 14 23 20 17 Z" fill="#ffe680" stroke="#f5c249" stroke-width="1"/>
+            <path class="butterfly-wing-right" d="M20 17 C28 2 38 4 36 16 C35 24 26 23 20 17 Z" fill="#ffd54f" stroke="#f5c249" stroke-width="1"/>
+            <line x1="20" y1="9" x2="20" y2="25" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        `;
+        candlesLayer.appendChild(bf);
+      });
+
+      // Smooth Scroll Parallax for Castle & Moon
+      const moonEl = document.getElementById("parallax-moon");
+      const castleEl = document.getElementById("parallax-castle");
+
+      window.addEventListener("scroll", () => {
+        const scrollY = window.scrollY;
+        if (scrollY < window.innerHeight * 1.3) {
+          moonEl.style.transform = `translate3d(0, ${scrollY * 0.28}px, 0)`;
+          castleEl.style.transform = `translate3d(-50%, ${scrollY * 0.14}px, 0)`;
+        }
+      }, { passive: true });
+
+      /* ----------------------------------------------------------------------
+         5. SECTION ONE: INTERACTIVE ANCIENT SPELLBOOK LOGIC
+         ---------------------------------------------------------------------- */
+      const storyFolios = [
+        {
+          chapter: "Prologue • A Spark in the Dark",
+          title: "When Magic Learned Her Name",
+          body: "Long before wands were carved from phoenix feathers or castles rose above misty lakes, the universe whispered a single name into the night sky: Haneen. From that first breath of stardust, every ordinary moment gained the power to shimmer like a spell.",
+          emblem: "📜✨",
+          quote: "“Some souls do not merely walk through the world—they enchant everything they touch.”",
+          leftNum: "— Page I —",
+          rightNum: "— Page II —"
+        },
+        {
+          chapter: "Chapter II • The Golden Aura",
+          title: "A Heart Woven of Light",
+          body: "In a world that often forgets how to wonder, Haneen carries an effortless radiance. Her laughter sounds like silver chimes in an enchanted hall, and her presence turns fleeting hours into cherished memories worth keeping forever.",
+          emblem: "🕯️💛",
+          quote: "“Where Haneen stands, even the shadows learn how to glow.”",
+          leftNum: "— Page III —",
+          rightNum: "— Page IV —"
+        },
+        {
+          chapter: "Chapter III • The Unbreakable Charm",
+          title: "Stronger Than Any Spell",
+          body: "Wizards speak of ancient charms of protection and loyalty, yet none compare to the sincerity of Haneen’s spirit. To know her is to witness beauty paired with grace, wisdom paired with warmth, and a heart that leaves gold wherever it goes.",
+          emblem: "🦉🔮",
+          quote: "“True magic is never found in potions—it lives in a soul as rare as hers.”",
+          leftNum: "— Page V —",
+          rightNum: "— Page VI —"
+        },
+        {
+          chapter: "Epilogue • Written in the Stars",
+          title: "An Endless Story",
+          body: "Every chapter yet to come holds new adventures, starlit dreams, and moments of pure joy. May your path always be lit by floating candles, gentle winds, and a love that honors every piece of who you are, Haneen.",
+          emblem: "👑❤️",
+          quote: "“And so the stars agreed: the finest story ever told begins and ends with Haneen.”",
+          leftNum: "— Page VII —",
+          rightNum: "— Page VIII —"
+        }
+      ];
+
+      let currentFolio = 0;
+      const leftPage = document.getElementById("tome-left-page");
+      const rightPage = document.getElementById("tome-right-page");
+      const prevBtn = document.getElementById("prev-page-btn");
+      const nextBtn = document.getElementById("next-page-btn");
+
+      function renderFolio(index) {
+        leftPage.classList.add("flipping-out");
+        rightPage.classList.add("flipping-out");
+        magicAudio.playSparkleChime();
+
+        setTimeout(() => {
+          const data = storyFolios[index];
+          document.getElementById("tome-chapter").textContent = data.chapter;
+          document.getElementById("tome-title").textContent = data.title;
+          document.getElementById("tome-body").textContent = data.body;
+          document.getElementById("tome-emblem").textContent = data.emblem;
+          document.getElementById("tome-quote").textContent = data.quote;
+          document.getElementById("tome-page-num-left").textContent = data.leftNum;
+          document.getElementById("tome-page-num-right").textContent = data.rightNum;
+          document.getElementById("chapter-indicator").textContent = `Folio ${index + 1} of ${storyFolios.length}`;
+
+          prevBtn.disabled = index === 0;
+          nextBtn.disabled = index === storyFolios.length - 1;
+
+          leftPage.classList.remove("flipping-out");
+          rightPage.classList.remove("flipping-out");
+        }, 280);
+      }
+
+      prevBtn.addEventListener("click", () => {
+        if (currentFolio > 0) {
+          currentFolio--;
+          renderFolio(currentFolio);
+        }
+      });
+
+      nextBtn.addEventListener("click", () => {
+        if (currentFolio < storyFolios.length - 1) {
+          currentFolio++;
+          renderFolio(currentFolio);
+        }
+      });
+
+      /* ----------------------------------------------------------------------
+         6. SECTION TWO: 3D TILT CARDS & ENCHANTED ROSE BLOOM
+         ---------------------------------------------------------------------- */
+      document.querySelectorAll(".tilt-card").forEach((card) => {
+        card.addEventListener("mousemove", (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width - 0.5;
+          const y = (e.clientY - rect.top) / rect.height - 0.5;
+          card.style.transform = `rotateY(${x * 14}deg) rotateX(${-y * 14}deg) translateY(-6px)`;
+        });
+        card.addEventListener("mouseleave", () => {
+          card.style.transform = "rotateY(0deg) rotateX(0deg) translateY(0px)";
+        });
+      });
+
+      document.getElementById("bloom-rose-btn").addEventListener("click", (e) => {
+        const rect = e.target.getBoundingClientRect();
+        spawnSparkles(rect.left + rect.width / 2, rect.top, 32, true);
+        magicAudio.playSparkleChime();
+        showWhisperToast("🌹 A crimson rose blooms in the Room of Love just for Haneen ♥");
+      });
+
+      /* ----------------------------------------------------------------------
+         7. SECTION THREE: SECRET WAX-SEALED LETTERS MODAL
+         ---------------------------------------------------------------------- */
+      const secretLettersData = [
+        {
+          tag: "Letter I • Delivered by Midnight Owl",
+          title: "To the Light in Every Room,",
+          body: "Dearest Haneen, if you could see yourself through my eyes for even a single second, you would understand why the stars seem jealous of your glow. You carry a beauty that is effortless, a warmth that feels like home, and a spirit that makes every day feel like an adventure."
+        },
+        {
+          tag: "Letter II • Sealed in Crimson & Gold",
+          title: "In the Quietest Moments,",
+          body: "Whenever the world grows loud and hurried, a single thought of you brings instant peace. Your kindness, your grace, and the gentle way you care are the rarest magic I have ever known. Thank you simply for being who you are, Haneen."
+        },
+        {
+          tag: "Letter III • Written on Enchanted Parchment",
+          title: "Across Every Realm & Lifetime,",
+          body: "Whether under the vaulted ceilings of a magical castle or beneath an ordinary evening sky, there is nowhere I would rather be than wherever your happiness lives. You turn simple moments into golden memories."
+        },
+        {
+          tag: "Letter IV • A Royal Oath",
+          title: "A Promise Written in Stardust,",
+          body: "May your heart always know how deeply it is cherished, admired, and celebrated. No matter how many seasons pass, you will always remain the most extraordinary chapter of this story, Haneen."
+        }
+      ];
+
+      const letterModal = document.getElementById("letter-modal");
+      document.querySelectorAll(".owl-envelope").forEach((env) => {
+        const openEnvelope = () => {
+          const idx = parseInt(env.getAttribute("data-letter"), 10);
+          const letter = secretLettersData[idx];
+          document.getElementById("modal-letter-tag").textContent = letter.tag;
+          document.getElementById("modal-letter-title").textContent = letter.title;
+          document.getElementById("modal-letter-content").textContent = letter.body;
+          letterModal.classList.add("open");
+          magicAudio.playSparkleChime();
+        };
+        env.addEventListener("click", openEnvelope);
+        env.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            openEnvelope();
+          }
+        });
+      });
+
+      document.getElementById("close-letter-btn").addEventListener("click", () => {
+        letterModal.classList.remove("open");
+      });
+
+      letterModal.addEventListener("click", (e) => {
+        if (e.target === letterModal) {
+          letterModal.classList.remove("open");
+        }
+      });
+
+      /* ----------------------------------------------------------------------
+         8. SECTION FOUR: THE FORBIDDEN FOREST (FIREFLIES & MOONFLOWERS)
+         ---------------------------------------------------------------------- */
+      const forestCanvas = document.getElementById("forest-canvas");
+      const fCtx = forestCanvas.getContext("2d");
+      let fireflies = [];
+
+      function initForest() {
+        const stage = document.getElementById("forest-stage");
+        forestCanvas.width = stage.offsetWidth;
+        forestCanvas.height = stage.offsetHeight;
+        fireflies = [];
+        for (let i = 0; i < 55; i++) {
+          fireflies.push({
+            x: Math.random() * forestCanvas.width,
+            y: Math.random() * forestCanvas.height,
+            vx: (Math.random() - 0.5) * 0.7,
+            vy: (Math.random() - 0.5) * 0.7,
+            r: 1.5 + Math.random() * 2.5,
+            phase: Math.random() * Math.PI * 2,
+            color: Math.random() > 0.35 ? "#72efdd" : "#ffe680"
+          });
+        }
+      }
+      initForest();
+      window.addEventListener("resize", initForest);
+
+      function animateForest() {
+        fCtx.clearRect(0, 0, forestCanvas.width, forestCanvas.height);
+        fireflies.forEach((ff) => {
+          ff.x += ff.vx;
+          ff.y += ff.vy;
+          ff.phase += 0.04;
+          if (ff.x < 0 || ff.x > forestCanvas.width) ff.vx *= -1;
+          if (ff.y < 0 || ff.y > forestCanvas.height) ff.vy *= -1;
+
+          const glow = 0.35 + Math.sin(ff.phase) * 0.6;
+          fCtx.save();
+          fCtx.globalAlpha = Math.max(0.1, glow);
+          fCtx.fillStyle = ff.color;
+          fCtx.shadowBlur = 14;
+          fCtx.shadowColor = ff.color;
+          fCtx.beginPath();
+          fCtx.arc(ff.x, ff.y, ff.r, 0, Math.PI * 2);
+          fCtx.fill();
+          fCtx.restore();
+        });
+        requestAnimationFrame(animateForest);
+      }
+      animateForest();
+
+      document.querySelectorAll(".forest-blossom").forEach((blossom) => {
+        blossom.addEventListener("click", (e) => {
+          const msg = blossom.getAttribute("data-whisper");
+          document.getElementById("forest-whisper-text").textContent = `“${msg}”`;
+          const rect = e.currentTarget.getBoundingClientRect();
+          spawnSparkles(rect.left + rect.width / 2, rect.top + rect.height / 2, 22, true);
+          magicAudio.playSparkleChime();
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         9. SECTION FIVE: INTERACTIVE CONSTELLATIONS (THE STARS OF HANEEN)
+         ---------------------------------------------------------------------- */
+      const constCanvas = document.getElementById("constellation-canvas");
+      const sCtx = constCanvas.getContext("2d");
+
+      // Heart-Shaped Constellation Coordinates (Normalized 0..1)
+      const haneenStars = [
+        { nx: 0.50, ny: 0.42, title: "Star of Radiance", msg: "Your smile outshines every constellation in the midnight sky, Haneen." },
+        { nx: 0.38, ny: 0.32, title: "Star of Grace", msg: "Everything you do carries a quiet elegance that captivates the heart." },
+        { nx: 0.27, ny: 0.40, title: "Star of Wonder", msg: "Being near you feels like stepping into the brightest chapter of a fairy tale." },
+        { nx: 0.31, ny: 0.57, title: "Star of Kindness", msg: "Your gentle soul makes the world a softer, warmer place." },
+        { nx: 0.50, ny: 0.76, title: "Heart of the Sky", msg: "At the center of every wish upon a star, there is only Haneen." },
+        { nx: 0.69, ny: 0.57, title: "Star of Joy", msg: "Your laughter is the sweetest melody the universe has ever composed." },
+        { nx: 0.73, ny: 0.40, title: "Star of Dreams", msg: "Every dream becomes brighter the moment your name is spoken." },
+        { nx: 0.62, ny: 0.32, title: "Star of Magic", msg: "You are proof that true magic walks among us every single day." }
+      ];
+
+      let activeStarIndex = -1;
+      let connectedSet = new Set();
+
+      function resizeConstellationCanvas() {
+        const parent = constCanvas.parentElement;
+        constCanvas.width = parent.offsetWidth;
+        constCanvas.height = parent.offsetHeight;
+      }
+      resizeConstellationCanvas();
+      window.addEventListener("resize", resizeConstellationCanvas);
+
+      function drawConstellations() {
+        sCtx.clearRect(0, 0, constCanvas.width, constCanvas.height);
+
+        // Draw golden constellation threads connecting the heart shape
+        sCtx.save();
+        sCtx.strokeStyle = connectedSet.size > 0 ? "rgba(255, 230, 128, 0.55)" : "rgba(245, 194, 73, 0.22)";
+        sCtx.lineWidth = connectedSet.size > 0 ? 2 : 1.2;
+        sCtx.setLineDash([6, 6]);
+        sCtx.beginPath();
+        haneenStars.forEach((st, i) => {
+          const x = st.nx * constCanvas.width;
+          const y = st.ny * constCanvas.height;
+          if (i === 0) sCtx.moveTo(x, y);
+          else sCtx.lineTo(x, y);
+        });
+        sCtx.closePath();
+        sCtx.stroke();
+        sCtx.restore();
+
+        // Draw interactive glowing stars
+        const time = Date.now() * 0.003;
+        haneenStars.forEach((st, idx) => {
+          const x = st.nx * constCanvas.width;
+          const y = st.ny * constCanvas.height;
+          const isSelected = idx === activeStarIndex || connectedSet.has(idx);
+          const pulse = Math.sin(time + idx) * 2.5;
+          const radius = (isSelected ? 11 : 7.5) + pulse * 0.4;
+
+          // Outer halo
+          const grad = sCtx.createRadialGradient(x, y, 1, x, y, radius * 3.2);
+          grad.addColorStop(0, isSelected ? "rgba(255, 245, 180, 0.95)" : "rgba(245, 194, 73, 0.75)");
+          grad.addColorStop(0.5, isSelected ? "rgba(255, 92, 138, 0.35)" : "rgba(245, 194, 73, 0.15)");
+          grad.addColorStop(1, "transparent");
+
+          sCtx.fillStyle = grad;
+          sCtx.beginPath();
+          sCtx.arc(x, y, radius * 3.2, 0, Math.PI * 2);
+          sCtx.fill();
+
+          // 4-point star core
+          sCtx.fillStyle = isSelected ? "#ffffff" : "#ffe680";
+          sCtx.beginPath();
+          sCtx.arc(x, y, isSelected ? 5.5 : 4, 0, Math.PI * 2);
+          sCtx.fill();
+        });
+
+        requestAnimationFrame(drawConstellations);
+      }
+      drawConstellations();
+
+      function handleStarInteract(clientX, clientY) {
+        const rect = constCanvas.getBoundingClientRect();
+        const clickX = clientX - rect.left;
+        const clickY = clientY - rect.top;
+
+        haneenStars.forEach((st, idx) => {
+          const sx = st.nx * constCanvas.width;
+          const sy = st.ny * constCanvas.height;
+          const dist = Math.hypot(clickX - sx, clickY - sy);
+          if (dist < 38) {
+            activeStarIndex = idx;
+            connectedSet.add(idx);
+            document.getElementById("star-title").textContent = `✦ ${st.title} (${connectedSet.size}/${haneenStars.length} Illuminated) ✦`;
+            document.getElementById("star-message").textContent = `“${st.msg}”`;
+            spawnSparkles(clientX, clientY, 18, true);
+            magicAudio.playSparkleChime();
+          }
+        });
+      }
+
+      constCanvas.addEventListener("click", (e) => handleStarInteract(e.clientX, e.clientY));
+      constCanvas.addEventListener("touchstart", (e) => {
+        if (e.touches && e.touches[0]) {
+          handleStarInteract(e.touches[0].clientX, e.touches[0].clientY);
+        }
+      }, { passive: true });
+
+      /* ----------------------------------------------------------------------
+         10. FINAL SURPRISE: CHAMBER OF THE ETERNAL HEART GRAND FINALE
+         ---------------------------------------------------------------------- */
+      const finaleCanvas = document.getElementById("finale-burst-canvas");
+      const finCtx = finaleCanvas.getContext("2d");
+      let finaleParticles = [];
+
+      function resizeFinaleCanvas() {
+        const footer = document.getElementById("final-chamber");
+        finaleCanvas.width = footer.offsetWidth;
+        finaleCanvas.height = footer.offsetHeight;
+      }
+      resizeFinaleCanvas();
+      window.addEventListener("resize", resizeFinaleCanvas);
+
+      function triggerGrandHeartExplosion() {
+        const cx = finaleCanvas.width / 2;
+        const cy = finaleCanvas.height * 0.42;
+        const palette = ["#ffe680", "#f5c249", "#ff5c8a", "#ff8fab", "#ffffff"];
+
+        for (let i = 0; i < 110; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = 1.5 + Math.random() * 6.5;
+          finaleParticles.push({
+            x: cx,
+            y: cy,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 1.5,
+            size: 3 + Math.random() * 5,
+            alpha: 1,
+            decay: 0.008 + Math.random() * 0.01,
+            color: palette[Math.floor(Math.random() * palette.length)],
+            isHeart: Math.random() > 0.4
+          });
+        }
+      }
+
+      function animateFinaleParticles() {
+        finCtx.clearRect(0, 0, finaleCanvas.width, finaleCanvas.height);
+        for (let i = finaleParticles.length - 1; i >= 0; i--) {
+          const p = finaleParticles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.03; // gentle gravity
+          p.alpha -= p.decay;
+          if (p.alpha <= 0) {
+            finaleParticles.splice(i, 1);
+            continue;
+          }
+          if (p.isHeart) {
+            drawHeartShape(finCtx, p.x, p.y, p.size * 1.3, p.color, p.alpha);
+          } else {
+            finCtx.save();
+            finCtx.globalAlpha = p.alpha;
+            finCtx.fillStyle = p.color;
+            finCtx.shadowBlur = 12;
+            finCtx.shadowColor = p.color;
+            finCtx.beginPath();
+            finCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+            finCtx.fill();
+            finCtx.restore();
+          }
+        }
+        requestAnimationFrame(animateFinaleParticles);
+      }
+      animateFinaleParticles();
+
+      const giantHeartBtn = document.getElementById("giant-heart-btn");
+      const finalBox = document.getElementById("final-revelation-box");
+
+      function revealFinalMagic() {
+        finalBox.classList.add("revealed");
+        triggerGrandHeartExplosion();
+        magicAudio.playSparkleChime();
+      }
+
+      giantHeartBtn.addEventListener("click", revealFinalMagic);
+      giantHeartBtn.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          revealFinalMagic();
+        }
+      });
+
+      /* ----------------------------------------------------------------------
+         11. SURPRISE FLOATING ROMANTIC WHISPERS & SCROLL OBSERVER
+         ---------------------------------------------------------------------- */
+      const randomWhispers = [
+        "✨ A golden owl whispers: Haneen makes the world brighter.",
+        "💖 Magic is real—and it carries the name Haneen.",
+        "🕯️ Every floating candle tonight burns in honor of Haneen.",
+        "🌟 Even the stars pause to admire Haneen’s light.",
+        "🦋 A golden butterfly carries a secret wish to Haneen."
+      ];
+
+      const whisperToast = document.getElementById("whisper-toast");
+      let whisperTimeout = null;
+
+      function showWhisperToast(customText) {
+        const text = customText || randomWhispers[Math.floor(Math.random() * randomWhispers.length)];
+        whisperToast.textContent = text;
+        whisperToast.classList.add("visible");
+        clearTimeout(whisperTimeout);
+        whisperTimeout = setTimeout(() => {
+          whisperToast.classList.remove("visible");
+        }, 4400);
+      }
+
+      // Periodically drift a romantic whisper once inside the world
+      setInterval(() => {
+        if (!gateActive && document.visibilityState === "visible") {
+          showWhisperToast();
+        }
+      }, 19000);
+
+      // Intersection Observer for Section Reveal & Active Nav Highlight
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("in-view");
+          }
+        });
+      }, { threshold: 0.14 });
+
+      document.querySelectorAll(".reveal-on-scroll").forEach((el) => revealObserver.observe(el));
+
+      const sections = document.querySelectorAll("header[id], section[id], footer[id]");
+      const navLinks = document.querySelectorAll(".realm-nav-item");
+
+      const navObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const id = entry.target.getAttribute("id");
+            navLinks.forEach((link) => {
+              link.classList.toggle("active", link.getAttribute("data-target") === id);
+            });
+          }
+        });
+      }, { threshold: 0.35 });
+
+      sections.forEach((sec) => navObserver.observe(sec));
+    })();
+  </script>
+</body>
+</html>
